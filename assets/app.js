@@ -1,0 +1,448 @@
+/* ==========================================================================
+   MIREILLE DIGITAL LAB | Dynamic Studio Engine (V5)
+   ========================================================================== */
+
+const MDL_CONFIG = {
+  whatsapp: "22872624064",
+  tiktokMain: "https://www.tiktok.com/@mireilledigital",
+  tiktokMStudio: "https://www.tiktok.com/@mstudioia?_r=1&_t=ZG-9CY4lpXakjp",
+};
+
+function buildWaUrl(message) {
+  return `https://wa.me/${MDL_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/* ---------- 1. SCROLL PROGRESS + NAV + WHATSAPP BINDING ---------- */
+function initNavigation() {
+  const header = document.querySelector(".site-header");
+  const bar = document.querySelector(".scroll-progress");
+  const onScroll = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+    if (bar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const toggle = document.querySelector(".menu-toggle");
+  const drawer = document.querySelector(".mobile-drawer");
+  const closeBtn = document.querySelector(".drawer-close");
+  if (toggle && drawer) {
+    const open = () => drawer.classList.add("open");
+    const close = () => drawer.classList.remove("open");
+    toggle.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  }
+
+  document.querySelectorAll(".js-wa").forEach((el) => {
+    const msg = el.getAttribute("data-msg") || "Bonjour Mireille, je viens de ton site Mireille Digital Lab et je veux discuter de mon projet.";
+    el.setAttribute("href", buildWaUrl(msg));
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
+}
+
+/* ---------- 2. HERO LIVE LOOK SWITCHER & LIVE REEL SWITCHER ---------- */
+const HERO_REELS = {
+  pub: {
+    video: "assets/video/reel_kaly.mp4",
+    poster: "assets/img/poster_reel_kaly.jpg",
+    title: "Parfum KALY",
+    sub: "Publicité Produit 15s",
+    desc: "Réalisée à partir d'une simple photo prise au téléphone sans tournage ni studio.",
+    wa: "Bonjour Mireille, j'ai vu la publicité Parfum KALY sur ton site et je veux en savoir plus."
+  },
+  motion: {
+    video: "assets/video/reel_motion1.mp4",
+    poster: "assets/img/poster_reel_motion1.jpg",
+    title: "Motion Design Animé",
+    sub: "Cartographie et Storytelling",
+    desc: "Vidéo 100 % Motion Design illustrée et animée sur mesure pour capter l'attention.",
+    wa: "Bonjour Mireille, j'adore ton exemple de Motion Design animé et je veux découvrir ton accompagnement."
+  },
+  film: {
+    video: "assets/video/reel_mstudio.mp4",
+    poster: "assets/img/poster_reel_mstudio.jpg",
+    title: "Extrait M Studio",
+    sub: "+90 000 abonnés faceless",
+    desc: "Série IA issue de mon projet M Studio avec fiche personnage verrouillée et immersion sonore.",
+    wa: "Bonjour Mireille, je veux apprendre la méthode Films IA de M Studio."
+  },
+  avatar: {
+    video: "assets/video/reel_avatar.mp4",
+    poster: "assets/img/poster_reel_avatar.jpg",
+    title: "Split Screen Avatar",
+    sub: "Zéro caméra 100 % IA",
+    desc: "Deux tenues et deux coiffures différentes générées avec mon avatar IA réaliste.",
+    wa: "Bonjour Mireille, je veux créer un avatar IA aussi réaliste que le tien."
+  }
+};
+
+function initHeroDeck() {
+  // Look photo switcher (3 vibrant couture looks)
+  const mainImg = document.getElementById("heroLookImg");
+  const thumbs = document.querySelectorAll(".look-thumb");
+  if (mainImg && thumbs.length) {
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        thumbs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mainImg.style.opacity = "0.25";
+        setTimeout(() => {
+          mainImg.src = btn.dataset.look;
+          mainImg.style.opacity = "1";
+        }, 160);
+      });
+    });
+  }
+
+  // Hero live video reel switcher
+  const player = document.getElementById("heroReelPlayer");
+  const tabs = document.querySelectorAll(".hero-reel-tab");
+  if (player && tabs.length) {
+    const vid = player.querySelector("video");
+    const ttl = player.querySelector("[data-hero-reel='title']");
+    const sub = player.querySelector("[data-hero-reel='sub']");
+    let curKey = "pub";
+
+    function loadReel(k) {
+      curKey = k;
+      const d = HERO_REELS[k];
+      if (!d) return;
+      tabs.forEach((t) => t.classList.toggle("active", t.dataset.reel === k));
+      ttl.textContent = d.title;
+      sub.textContent = d.sub;
+      vid.poster = d.poster;
+      vid.src = d.video;
+      vid.load();
+      vid.play().catch(() => {});
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => loadReel(t.dataset.reel)));
+    player.addEventListener("click", () => {
+      const d = HERO_REELS[curKey];
+      openVideoModal(d.video, d.title, d.desc, d.wa);
+    });
+    loadReel("pub");
+  }
+}
+
+/* ---------- 3. SCROLL REVEAL & COUNTERS ---------- */
+function initAnimations() {
+  const reveals = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach((el) => io.observe(el));
+
+  const counters = document.querySelectorAll("[data-count]");
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const start = performance.now();
+      const dur = 1100;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = prefix + val.toLocaleString("fr-FR") + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.35 });
+  counters.forEach((c) => cio.observe(c));
+}
+
+/* ---------- 4. BEFORE / AFTER DRAGGABLE SLIDER ---------- */
+function initBeforeAfter() {
+  document.querySelectorAll(".ba-slider").forEach((slider) => {
+    const beforeWrap = slider.querySelector(".ba-before-wrap");
+    const handle = slider.querySelector(".ba-handle");
+    let dragging = false;
+
+    const setPct = (pct) => {
+      const c = Math.max(6, Math.min(94, pct));
+      beforeWrap.style.clipPath = `inset(0 ${100 - c}% 0 0)`;
+      handle.style.left = `${c}%`;
+    };
+    const update = (x) => {
+      const r = slider.getBoundingClientRect();
+      setPct(((x - r.left) / r.width) * 100);
+    };
+
+    slider.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      slider.setPointerCapture(e.pointerId);
+      update(e.clientX);
+    });
+    slider.addEventListener("pointermove", (e) => { if (dragging) update(e.clientX); });
+    slider.addEventListener("pointerup", () => { dragging = false; });
+    slider.addEventListener("pointercancel", () => { dragging = false; });
+    setPct(48);
+  });
+}
+
+/* ---------- 5. INTERACTIVE 5-PROGRAM STUDIO STAGE (ACCUEIL) ---------- */
+const PROGRAM_DATA = {
+  avatar: {
+    kicker: "Accompagnement 01",
+    title: "Avatar IA et Création Faceless",
+    desc: "Publie chaque semaine en vidéo avec un visage constant, tes propres tenues et ton décor studio sans jamais allumer ta caméra.",
+    points: [
+      "Création de ton avatar réaliste et de ton décor studio signature",
+      "Changement de tenues, coiffures et plans avec le même visage",
+      "Voix fluide, lip sync naturel et suivi direct jusqu'à publication"
+    ],
+    video: "assets/video/reel_avatar.mp4",
+    poster: "assets/img/poster_reel_avatar.jpg",
+    cta: "Rejoindre l'accompagnement",
+    wa: "Bonjour Mireille, je suis intéressé(e) par l'Accompagnement Avatar IA et Création Faceless."
+  },
+  pubs: {
+    kicker: "Accompagnement 02",
+    title: "Publicités IA et UGC qui Vendent",
+    desc: "Transforme une simple photo prise au téléphone en publicité vidéo niveau maison de luxe pour ta boutique ou tes clients.",
+    points: [
+      "Fidélité totale au produit réel sans déformation de logo",
+      "Maîtrise des 3 styles qui vendent : Produit Luxe, UGC et Créatif",
+      "Méthode multi plans 15 secondes pour économiser tes crédits"
+    ],
+    video: "assets/video/reel_kaly.mp4",
+    poster: "assets/img/poster_reel_kaly.jpg",
+    cta: "Découvrir l'accompagnement",
+    wa: "Bonjour Mireille, je souhaite découvrir l'Accompagnement Publicités IA et UGC."
+  },
+  films: {
+    kicker: "Accompagnement 03",
+    title: "Films IA et Storytelling M Studio",
+    desc: "La méthode exacte qui a porté M Studio au delà de 90 000 abonnés et 5 millions de vues sans jamais montrer mon visage.",
+    points: [
+      "Accroche par la tension ou l'émotion dès les 2 premières secondes",
+      "Verrouillage de la fiche personnage sur tous les plans du film",
+      "Rythme cinéma et sound design immersif qui font oublier l'IA"
+    ],
+    video: "assets/video/reel_mstudio.mp4",
+    poster: "assets/img/poster_reel_mstudio.jpg",
+    cta: "Apprendre la méthode",
+    wa: "Bonjour Mireille, je veux découvrir l'Accompagnement Films IA (méthode M Studio)."
+  },
+  motion: {
+    kicker: "Accompagnement 04",
+    title: "Montage Vidéo et Motion Design IA",
+    desc: "Maîtrise le montage haute rétention, les animations visuelles sur mesure et le motion design moderne avec l'IA sans CapCut.",
+    points: [
+      "Ouverture nette, rythme dynamique, jump cuts et sous titres animés",
+      "Création de vidéos Motion Design illustrées pour marques et créateurs",
+      "Workflows IA rapides pour monter un rendu pro en un temps record"
+    ],
+    video: "assets/video/reel_motion1.mp4",
+    poster: "assets/img/poster_reel_motion1.jpg",
+    cta: "Découvrir l'accompagnement",
+    wa: "Bonjour Mireille, je suis intéressé(e) par l'Accompagnement Montage Vidéo et Motion Design IA."
+  },
+  deleguer: {
+    kicker: "Prestations Studio",
+    title: "Déléguer tes vidéos ou tes réseaux",
+    desc: "Tu manques de temps pour produire ? Confie tes campagnes publicitaires IA, ton motion design ou ta gestion de comptes à MDL.",
+    points: [
+      "Publicités vidéo IA sur mesure à partir de tes photos produits",
+      "Vidéos Motion Design dynamiques pour présenter tes offres",
+      "Community Management et stratégie éditoriale orientée ventes"
+    ],
+    video: "assets/video/reel_sol.mp4",
+    poster: "assets/img/poster_reel_sol.jpg",
+    cta: "Discuter sur WhatsApp",
+    wa: "Bonjour Mireille, je représente une marque et je souhaite déléguer nos vidéos IA ou la gestion de nos réseaux."
+  }
+};
+
+function initStudioStage() {
+  const rows = document.querySelectorAll(".prog-row");
+  const box = document.getElementById("stagePreview");
+  if (!rows.length || !box) return;
+
+  const kicker = box.querySelector("[data-stage='kicker']");
+  const title = box.querySelector("[data-stage='title']");
+  const desc = box.querySelector("[data-stage='desc']");
+  const list = box.querySelector("[data-stage='list']");
+  const cta = box.querySelector("[data-stage='cta']");
+  const vid = box.querySelector("video");
+  const vframe = box.querySelector(".stage-video-frame");
+  let active = "avatar";
+
+  function select(k) {
+    active = k;
+    const d = PROGRAM_DATA[k];
+    if (!d) return;
+    rows.forEach((r) => r.classList.toggle("active", r.dataset.prog === k));
+    kicker.textContent = d.kicker;
+    title.textContent = d.title;
+    desc.textContent = d.desc;
+    list.innerHTML = d.points.map((p) => `<li>${p}</li>`).join("");
+    cta.textContent = d.cta;
+    cta.href = buildWaUrl(d.wa);
+    vid.poster = d.poster;
+    vid.src = d.video;
+    vid.load();
+    vid.play().catch(() => {});
+  }
+
+  rows.forEach((r) => {
+    r.addEventListener("click", () => select(r.dataset.prog));
+    r.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 1060 && active !== r.dataset.prog) select(r.dataset.prog);
+    });
+  });
+
+  if (vframe) {
+    vframe.addEventListener("click", () => {
+      const d = PROGRAM_DATA[active];
+      openVideoModal(d.video, d.title, d.desc, d.wa);
+    });
+  }
+  select("avatar");
+}
+
+/* ---------- 6. CINEMA MODAL, FILMSTRIP & FILTERS ---------- */
+let modalEl, modalVideo, modalTitle, modalDesc, modalCta;
+
+function openVideoModal(src, title, desc, waMsg) {
+  if (!modalEl) return;
+  modalTitle.textContent = title;
+  modalDesc.textContent = desc;
+  modalCta.href = buildWaUrl(waMsg || `Bonjour Mireille, j'ai vu "${title}" sur ton site et je veux en savoir plus.`);
+  modalVideo.src = src;
+  modalVideo.muted = false;
+  modalVideo.currentTime = 0;
+  modalEl.classList.add("open");
+  modalVideo.play().catch(() => {
+    modalVideo.muted = true;
+    modalVideo.play().catch(() => {});
+  });
+}
+
+function closeVideoModal() {
+  if (!modalEl) return;
+  modalEl.classList.remove("open");
+  modalVideo.pause();
+  modalVideo.removeAttribute("src");
+}
+
+function initModalAndMedia() {
+  modalEl = document.getElementById("videoModal");
+  if (modalEl) {
+    modalVideo = modalEl.querySelector("video");
+    modalTitle = modalEl.querySelector("[data-modal='title']");
+    modalDesc = modalEl.querySelector("[data-modal='desc']");
+    modalCta = modalEl.querySelector("[data-modal='cta']");
+    modalEl.querySelector(".modal-close").addEventListener("click", closeVideoModal);
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeVideoModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideoModal(); });
+  }
+
+  document.querySelectorAll("[data-open-video]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      openVideoModal(el.dataset.openVideo, el.dataset.title || "Réalisation MDL", el.dataset.desc || "", el.dataset.wa || "");
+    });
+  });
+
+  document.querySelectorAll(".film-card video").forEach((v) => {
+    const card = v.closest(".film-card");
+    card.addEventListener("mouseenter", () => v.play().catch(() => {}));
+    card.addEventListener("mouseleave", () => v.pause());
+  });
+
+  // Portfolio category filter
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const items = document.querySelectorAll("[data-category]");
+  if (filterBtns.length && items.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        items.forEach((it) => {
+          it.style.display = (f === "all" || it.dataset.category === f) ? "" : "none";
+        });
+      });
+    });
+  }
+
+  // Offers mode filter
+  const offerBtns = document.querySelectorAll("[data-offer-tab]");
+  const offerPanels = document.querySelectorAll("[data-offer-panel]");
+  if (offerBtns.length && offerPanels.length) {
+    offerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.offerTab;
+        offerBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        offerPanels.forEach((p) => {
+          p.style.display = (t === "all" || p.dataset.offerPanel === t) ? "" : "none";
+        });
+      });
+    });
+  }
+
+  document.querySelectorAll(".faq-q").forEach((q) => {
+    q.addEventListener("click", () => q.closest(".faq-item").classList.toggle("open"));
+  });
+}
+
+/* ---------- 7. WHATSAPP PROJECT BUILDER ---------- */
+function initWaBuilder() {
+  const form = document.getElementById("waBuilderForm");
+  if (!form) return;
+  const pills = form.querySelectorAll(".choice-pill");
+  const nameIn = form.querySelector("#waName");
+  const noteIn = form.querySelector("#waNote");
+  const preview = form.querySelector("#waPreview");
+  const sendBtn = form.querySelector("#waSendBtn");
+  let chosen = pills[0] ? pills[0].dataset.choice : "Accompagnement Avatar IA";
+
+  function update() {
+    const n = (nameIn.value || "").trim();
+    const note = (noteIn.value || "").trim();
+    let msg = "Bonjour Mireille, je viens de ton site Mireille Digital Lab.";
+    if (n) msg += ` Je m'appelle ${n}.`;
+    msg += ` Je suis intéressé(e) par : ${chosen}.`;
+    if (note) msg += ` Mon projet : ${note}`;
+    preview.textContent = msg;
+    sendBtn.href = buildWaUrl(msg);
+  }
+
+  pills.forEach((p) => {
+    p.addEventListener("click", () => {
+      pills.forEach((x) => x.classList.remove("active"));
+      p.classList.add("active");
+      chosen = p.dataset.choice;
+      update();
+    });
+  });
+  nameIn.addEventListener("input", update);
+  noteIn.addEventListener("input", update);
+  update();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initNavigation();
+  initHeroDeck();
+  initAnimations();
+  initBeforeAfter();
+  initStudioStage();
+  initModalAndMedia();
+  initWaBuilder();
+});
