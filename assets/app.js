@@ -82,31 +82,24 @@ const HERO_REELS = {
 };
 
 function initHeroDeck() {
-  // Look photo switcher (3 vibrant couture looks)
-  const mainImg = document.getElementById("heroLookImg");
-  const thumbs = document.querySelectorAll(".look-thumb");
-  if (mainImg && thumbs.length) {
-    thumbs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        thumbs.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        mainImg.style.opacity = "0.25";
-        setTimeout(() => {
-          mainImg.src = btn.dataset.look;
-          mainImg.style.opacity = "1";
-        }, 160);
-      });
-    });
-  }
-
-  // Hero live video reel switcher
   const player = document.getElementById("heroReelPlayer");
   const tabs = document.querySelectorAll(".hero-reel-tab");
+  const soundBtn = document.getElementById("heroSoundToggle");
   if (player && tabs.length) {
     const vid = player.querySelector("video");
     const ttl = player.querySelector("[data-hero-reel='title']");
     const sub = player.querySelector("[data-hero-reel='sub']");
     let curKey = "pub";
+    let isUnmuted = false;
+
+    function syncSoundUI() {
+      if (!soundBtn) return;
+      soundBtn.classList.toggle("unmuted", isUnmuted);
+      soundBtn.setAttribute("aria-pressed", String(isUnmuted));
+      soundBtn.innerHTML = isUnmuted
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Son actif</span>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Activer le son</span>';
+    }
 
     function loadReel(k) {
       curKey = k;
@@ -117,12 +110,35 @@ function initHeroDeck() {
       sub.textContent = d.sub;
       vid.poster = d.poster;
       vid.src = d.video;
+      vid.muted = !isUnmuted;
       vid.load();
-      vid.play().catch(() => {});
+      vid.play().catch(() => {
+        isUnmuted = false;
+        vid.muted = true;
+        syncSoundUI();
+        vid.play().catch(() => {});
+      });
+    }
+
+    if (soundBtn) {
+      syncSoundUI();
+      soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        isUnmuted = !isUnmuted;
+        vid.muted = !isUnmuted;
+        if (vid.paused) vid.play().catch(() => {});
+        syncSoundUI();
+      });
     }
 
     tabs.forEach((t) => t.addEventListener("click", () => loadReel(t.dataset.reel)));
-    player.addEventListener("click", () => {
+    player.addEventListener("click", (e) => {
+      if (e.target.closest(".sound-toggle")) return;
+      if (isUnmuted) {
+        isUnmuted = false;
+        vid.muted = true;
+        syncSoundUI();
+      }
       const d = HERO_REELS[curKey];
       openVideoModal(d.video, d.title, d.desc, d.wa);
     });
@@ -130,7 +146,7 @@ function initHeroDeck() {
   }
 }
 
-/* ---------- 3. SCROLL REVEAL & COUNTERS ---------- */
+/* ---------- 3. SCROLL REVEAL, ANIMATED KPI GAUGES & SPOTLIGHT ---------- */
 function initAnimations() {
   const reveals = document.querySelectorAll(".reveal");
   const io = new IntersectionObserver((entries) => {
@@ -140,7 +156,7 @@ function initAnimations() {
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.12 });
   reveals.forEach((el) => io.observe(el));
 
   const counters = document.querySelectorAll("[data-count]");
@@ -148,23 +164,62 @@ function initAnimations() {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target;
+      const card = el.closest(".kpi-card");
+      if (card) card.classList.add("kpi-active");
       const target = parseFloat(el.dataset.count);
       const prefix = el.dataset.prefix || "";
       const suffix = el.dataset.suffix || "";
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const finalText = el.dataset.final || "";
       const start = performance.now();
-      const dur = 1100;
+      const dur = 1550;
       function tick(now) {
         const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.round(target * eased);
-        el.textContent = prefix + val.toLocaleString("fr-FR") + suffix;
-        if (p < 1) requestAnimationFrame(tick);
+        const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        const raw = target * eased;
+        if (p < 1) {
+          const formatted = decimals > 0
+            ? raw.toFixed(decimals).replace(".", ",")
+            : Math.round(raw).toLocaleString("fr-FR");
+          el.textContent = prefix + formatted + suffix;
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = finalText || (prefix + target.toLocaleString("fr-FR") + suffix);
+          if (card) card.classList.add("kpi-done");
+        }
       }
       requestAnimationFrame(tick);
       cio.unobserve(el);
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.25 });
   counters.forEach((c) => cio.observe(c));
+
+  // Mouse-tracking soft lavender spotlight on interactive studio cards
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".kpi-card, .step-card, .spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  // Smart 4G viewport video playback (plays inline preview only when visible)
+  const smartVids = document.querySelectorAll("video[data-smart-play]");
+  if (smartVids.length) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    smartVids.forEach((v) => vio.observe(v));
+  }
 }
 
 /* ---------- 4. BEFORE / AFTER DRAGGABLE SLIDER ---------- */

@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Mireille Digital Lab" />
   <meta property="og:title" content="Mireille Digital Lab | Studio Créatif IA et Motion Design" />
   <meta property="og:description" content="Avatars IA, publicités produits niveau studio, films IA M Studio, montage vidéo et motion design. Accompagnements et prestations sur WhatsApp." />
-  <meta property="og:image" content="https://mireilledigitallab-sketch.github.io/assets/img/look_couture_floral.jpg" />
+  <meta property="og:image" content="https://mireilledigitallab-sketch.github.io/assets/img/editorial_hero.jpg" />
   <meta property="og:url" content="https://mireilledigitallab-sketch.github.io/" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -57,55 +57,36 @@
     <!-- 1. DYNAMIC SPLIT HERO STAGE -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <span class="kicker">Mireille Digital Lab</span>
-          <h1>Des vidéos IA et un <em>motion design</em> qui font <strong>vendre</strong> sans caméra</h1>
-          <p class="lead">
+        <div class="hero-copy">
+          <span class="kicker hero-stagger hero-stagger-1">Mireille Digital Lab</span>
+          <h1 class="hero-stagger hero-stagger-2">Des vidéos IA et un <em>motion design</em> qui font <strong>vendre</strong> sans caméra</h1>
+          <p class="lead hero-stagger hero-stagger-3">
             Avatars IA réalistes, publicités produits niveau maison de luxe, films IA et montage haute rétention. Apprends mon système complet avec un vrai suivi ou confie tes vidéos directement au studio.
           </p>
-          <div class="btn-row">
+          <div class="btn-row hero-stagger hero-stagger-4">
             <a href="#parcours" class="btn btn-primary">Choisir mon parcours</a>
             <a href="#" class="btn btn-champagne js-wa" data-msg="Bonjour Mireille, je viens de ton site Mireille Digital Lab et je veux en savoir plus sur tes offres.">Discuter sur WhatsApp</a>
           </div>
-
-          <div class="hero-metrics">
-            <div>
-              <span class="metric-val" data-count="90000" data-prefix="+" data-suffix="">+90 000</span>
-              <span class="metric-lbl">abonnés M Studio</span>
-            </div>
-            <div>
-              <span class="metric-val" data-count="5" data-prefix="+" data-suffix="M">+5M</span>
-              <span class="metric-lbl">vues faceless</span>
-            </div>
-            <div>
-              <span class="metric-val" data-count="4" data-prefix="" data-suffix="">4</span>
-              <span class="metric-lbl">accompagnements</span>
-            </div>
-          </div>
         </div>
 
-        <!-- VIBRANT COUTURE LOOKS + LIVE AUTO-PLAYING VIDEO SWITCHER -->
-        <div class="hero-visual-deck reveal">
+        <!-- BESPOKE EDITORIAL PORTRAIT + LIVE VIDEO PLAYER WITH DIRECT SOUND TOGGLE -->
+        <div class="hero-visual-deck hero-stagger hero-stagger-3">
           <div class="hero-photo-col">
             <div class="hero-photo-main">
-              <img id="heroLookImg" src="assets/img/look_couture_floral.jpg" alt="Avatar studio Mireille Digital Lab tenue couture" />
-            </div>
-            <div class="look-switcher" aria-label="Changer de tenue studio">
-              <button type="button" class="look-thumb active" data-look="assets/img/look_couture_floral.jpg" title="Tenue Couture Florale">
-                <img src="assets/img/look_couture_floral.jpg" alt="Tenue florale couture" />
-              </button>
-              <button type="button" class="look-thumb" data-look="assets/img/look_terracotta.jpg" title="Tenue Chemise et Terracotta">
-                <img src="assets/img/look_terracotta.jpg" alt="Tenue chemise terracotta" />
-              </button>
-              <button type="button" class="look-thumb" data-look="assets/img/look_chartreuse.jpg" title="Tenue Organza Chartreuse">
-                <img src="assets/img/look_chartreuse.jpg" alt="Tenue organza chartreuse" />
-              </button>
+              <img src="assets/img/editorial_hero.jpg" alt="Mireille Digital Lab portrait éditorial direction créative IA" />
+              <div class="hero-photo-plate">
+                <span>Direction Créative IA</span>
+                <strong>Mireille Digital Lab</strong>
+              </div>
             </div>
           </div>
 
           <div class="hero-reel-col">
-            <div class="hero-reel-player" id="heroReelPlayer" title="Cliquer pour regarder avec le son">
+            <div class="hero-reel-player" id="heroReelPlayer" title="Cliquer pour agrandir en plein écran">
               <video autoplay muted loop playsinline poster="assets/img/poster_reel_kaly.jpg"></video>
+              <button type="button" class="sound-toggle" id="heroSoundToggle" aria-label="Activer ou couper le son" aria-pressed="false">
+                <span>Activer le son</span>
+              </button>
               <div class="hero-reel-caption">
                 <div>
                   <strong data-hero-reel="title">Parfum KALY</strong>
@@ -140,6 +121,45 @@
         <span class="marquee-item">Motion Design <em>Sur Mesure</em> <span class="marquee-sep">/</span></span>
       </div>
     </div>
+
+    <!-- 2B. ANIMATED KPI IMPACT BAND (4 SYMMETRICAL CARDS, 2x2 ON MOBILE) -->
+    <section class="kpi-band" aria-label="Chiffres clés vérifiés">
+      <div class="wrap">
+        <div class="kpi-grid">
+          <div class="kpi-card reveal" style="--pct:94%;">
+            <span class="kpi-tag">M Studio</span>
+            <span class="kpi-num" data-count="90000" data-prefix="+" data-final="+90 000">+90 000</span>
+            <span class="kpi-label">Abonnés faceless</span>
+            <span class="kpi-sub">Communauté construite sur TikTok avec nos séries IA</span>
+            <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
+          </div>
+
+          <div class="kpi-card reveal" style="--pct:100%;">
+            <span class="kpi-tag">Portée Organique</span>
+            <span class="kpi-num" data-count="5" data-prefix="+" data-suffix="M" data-decimals="1" data-final="+5M">+5M</span>
+            <span class="kpi-label">Vues sans caméra</span>
+            <span class="kpi-sub">Des millions de vues générées grâce au storytelling IA</span>
+            <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
+          </div>
+
+          <div class="kpi-card reveal" style="--pct:86%;">
+            <span class="kpi-tag">Accompagnements</span>
+            <span class="kpi-num" data-count="4" data-final="4">4</span>
+            <span class="kpi-label">Spécialités pratiques</span>
+            <span class="kpi-sub">Avatar IA, Pubs IA, Films IA et Motion Design sur mesure</span>
+            <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
+          </div>
+
+          <div class="kpi-card reveal" style="--pct:92%;">
+            <span class="kpi-tag">Production Luxe</span>
+            <span class="kpi-num" data-count="15" data-suffix="s" data-final="15s">15s</span>
+            <span class="kpi-label">Campagne multi plans</span>
+            <span class="kpi-sub">Une publicité produit studio depuis une photo téléphone</span>
+            <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 3. LIVING HORIZONTAL SHOWREEL FILMSTRIP -->
     <section class="section">
@@ -436,10 +456,48 @@
       </div>
     </section>
 
-    <!-- 6. M STUDIO BAND WITH OFFICIAL LOGO -->
+    <!-- 5B. ANIMATED 3-STEP PROCESS TIMELINE -->
     <section class="section section-alt">
       <div class="wrap">
-        <div class="mstudio-band reveal">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Méthode Simple et Claire</span>
+            <h2 class="h-section">Comment on travaille <em>ensemble</em></h2>
+          </div>
+          <p class="lead" style="max-width:42ch;">
+            Aucun tarif figé ni parcours rigide : tout commence par une discussion directe pour cibler exactement ce dont tu as besoin.
+          </p>
+        </div>
+
+        <div class="process-wrap reveal">
+          <div class="process-line" aria-hidden="true"><div class="process-line-fill"></div></div>
+          <div class="process-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h3>Échange rapide sur WhatsApp</h3>
+              <p>Tu m'écris ton objectif en 2 phrases (te former ou déléguer pour ta marque). Je te réponds personnellement sans aucun engagement.</p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h3>Plan adapté à ton niveau</h3>
+              <p>On choisit ensemble la spécialité ou la prestation idéale, adaptée à ton rythme, tes produits et tes objectifs de visibilité.</p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h3>Premiers résultats concrets</h3>
+              <p>Suivi pratique jusqu'à tes premières vidéos niveau studio, ou livraison clé en main prête à publier sur TikTok et Reels.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. M STUDIO BAND WITH OFFICIAL LOGO -->
+    <section class="section">
+      <div class="wrap">
+        <div class="mstudio-band spotlight-card reveal">
           <div>
             <img class="mstudio-logo-img" src="assets/img/logo_mstudio.png" alt="Logo officiel M Studio" />
             <h2 class="h-section">Un projet piloté par <em>Mireille Digital Lab</em></h2>
@@ -466,7 +524,7 @@
     </section>
 
     <!-- 7. VERIFIED TESTIMONIALS -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
@@ -476,15 +534,15 @@
         </div>
 
         <div class="quote-grid reveal">
-          <article class="quote-card">
+          <article class="quote-card spotlight-card">
             <p>« Les explications sont claires, bien détaillées, et Mireille est toujours à l’écoute, calme et très patiente. »</p>
             <span class="quote-author">Mariam D. / Accompagnement MDL</span>
           </article>
-          <article class="quote-card">
+          <article class="quote-card spotlight-card">
             <p>« Grâce à toi, j’ai acquis des compétences inestimables. Investir dans une formation, c’est investir en soi-même. »</p>
             <span class="quote-author">Sé Khris / RDC</span>
           </article>
-          <article class="quote-card">
+          <article class="quote-card spotlight-card">
             <p>« Formation fluide et pratique. On passe directement à l’action sans se perdre dans la technique. »</p>
             <span class="quote-author">Geneviève B. / Accompagnement MDL</span>
           </article>
@@ -492,12 +550,12 @@
       </div>
     </section>
 
-    <!-- 8. FINAL CTA WITH VIBRANT COUTURE PORTRAIT -->
-    <section class="section section-alt">
+    <!-- 8. FINAL CTA WITH BESPOKE CINEMA STUDIO EDITORIAL PORTRAIT -->
+    <section class="section">
       <div class="wrap">
-        <div class="cta-panel reveal">
+        <div class="cta-panel spotlight-card reveal">
           <div class="cta-portrait">
-            <img src="assets/img/look_chartreuse.jpg" alt="Mireille Digital Lab studio organza chartreuse" />
+            <img src="assets/img/editorial_cinema.jpg" alt="Mireille Digital Lab portrait éditorial plateau cinéma en organza chartreuse" />
           </div>
           <div>
             <span class="kicker">Discussion Directe sur WhatsApp</span>
