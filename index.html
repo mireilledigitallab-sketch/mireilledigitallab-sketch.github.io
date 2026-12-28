@@ -54,9 +54,8 @@
   </div>
 
   <main>
-    <!-- 1. DYNAMIC 3D WEBGL SPLIT HERO STAGE -->
+    <!-- 1. CLEAN LUXURY EDITORIAL HERO STAGE -->
     <section class="hero">
-      <canvas id="studio3dCanvas" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="kicker hero-stagger hero-stagger-1">Mireille Digital Lab</span>
@@ -70,27 +69,21 @@
           </div>
         </div>
 
-        <!-- BESPOKE EDITORIAL PORTRAIT (3D TILT) + LIVE VIDEO PLAYER WITH DIRECT SOUND TOGGLE -->
+        <!-- CLEAN VOGUE EDITORIAL PORTRAIT + LIVE VIDEO PLAYER WITH DIRECT SOUND TOGGLE -->
         <div class="hero-visual-deck hero-stagger hero-stagger-3">
           <div class="hero-photo-col">
-            <div class="hero-photo-main tilt-3d" data-tilt="7">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <img src="assets/img/editorial_hero.jpg" alt="Mireille Digital Lab portrait éditorial direction créative IA" />
-              <div class="hero-photo-plate depth-z">
-                <span>Direction Créative IA</span>
-                <strong>Mireille Digital Lab</strong>
-              </div>
+            <div class="hero-photo-main">
+              <img src="assets/img/editorial_hero.jpg" alt="Mireille Digital Lab portrait éditorial couture" />
             </div>
           </div>
 
           <div class="hero-reel-col">
-            <div class="hero-reel-player tilt-3d" data-tilt="6" id="heroReelPlayer" title="Cliquer pour agrandir en plein écran">
-              <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="hero-reel-player" id="heroReelPlayer" title="Cliquer pour agrandir en plein écran">
               <video autoplay muted loop playsinline poster="assets/img/poster_reel_kaly.jpg"></video>
-              <button type="button" class="sound-toggle depth-z" id="heroSoundToggle" aria-label="Activer ou couper le son" aria-pressed="false">
+              <button type="button" class="sound-toggle" id="heroSoundToggle" aria-label="Activer ou couper le son" aria-pressed="false">
                 <span>Activer le son</span>
               </button>
-              <div class="hero-reel-caption depth-z">
+              <div class="hero-reel-caption">
                 <div>
                   <strong data-hero-reel="title">Parfum KALY</strong>
                   <span data-hero-reel="sub">Publicité Produit 15s</span>
@@ -129,8 +122,7 @@
     <section class="kpi-band" aria-label="Chiffres clés vérifiés">
       <div class="wrap">
         <div class="kpi-grid">
-          <div class="kpi-card tilt-3d reveal" data-tilt="5" style="--pct:94%;">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="kpi-card reveal" style="--pct:94%;">
             <span class="kpi-tag">M Studio</span>
             <span class="kpi-num" data-count="90000" data-prefix="+" data-final="+90 000">+90 000</span>
             <span class="kpi-label">Abonnés faceless</span>
@@ -138,8 +130,7 @@
             <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           </div>
 
-          <div class="kpi-card tilt-3d reveal" data-tilt="5" style="--pct:100%;">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="kpi-card reveal" style="--pct:100%;">
             <span class="kpi-tag">Portée Organique</span>
             <span class="kpi-num" data-count="5" data-prefix="+" data-suffix="M" data-decimals="1" data-final="+5M">+5M</span>
             <span class="kpi-label">Vues sans caméra</span>
@@ -147,8 +138,7 @@
             <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           </div>
 
-          <div class="kpi-card tilt-3d reveal" data-tilt="5" style="--pct:86%;">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="kpi-card reveal" style="--pct:86%;">
             <span class="kpi-tag">Accompagnements</span>
             <span class="kpi-num" data-count="4" data-final="4">4</span>
             <span class="kpi-label">Spécialités pratiques</span>
@@ -156,13 +146,48 @@
             <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           </div>
 
-          <div class="kpi-card tilt-3d reveal" data-tilt="5" style="--pct:92%;">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="kpi-card reveal" style="--pct:92%;">
             <span class="kpi-tag">Production Luxe</span>
             <span class="kpi-num" data-count="15" data-suffix="s" data-final="15s">15s</span>
             <span class="kpi-label">Campagne multi plans</span>
             <span class="kpi-sub">Une publicité produit studio depuis une photo téléphone</span>
             <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. FOREGROUND TOUCH-INTERACTIVE 3D STUDIO MONOLITH (VISIBLE ON MOBILE & DESKTOP) -->
+    <section class="section prism3d-section" id="studio3d">
+      <div class="wrap prism3d-grid">
+        <div class="prism3d-stage reveal">
+          <canvas id="prism3dCanvas" aria-label="Vitrine 3D interactive rotative Mireille Digital Lab"></canvas>
+          <span class="prism3d-hint">Glisse pour faire tourner en 3D</span>
+        </div>
+
+        <div class="prism3d-panel reveal">
+          <div>
+            <span class="kicker" id="prism3dTag">Publicité Produit Luxe</span>
+            <h2 class="h-section">Explore le studio en <em>3D réelle</em></h2>
+          </div>
+
+          <div style="padding:20px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+            <h3 class="h-sub" id="prism3dTitle" style="font-size:28px; color:var(--champagne);">Parfum KALY 15 secondes</h3>
+            <p class="lead" id="prism3dDesc" style="margin-top:8px; font-size:14.5px;">
+              Campagne multi plans générée depuis une simple photo prise au téléphone, zéro tournage.
+            </p>
+          </div>
+
+          <div class="prism3d-tabs" role="tablist" aria-label="Faces de la vitrine 3D">
+            <button type="button" class="prism3d-face-btn active" data-prism-face="0">01 Pub Luxe</button>
+            <button type="button" class="prism3d-face-btn" data-prism-face="1">02 Motion Design</button>
+            <button type="button" class="prism3d-face-btn" data-prism-face="2">03 Film M Studio</button>
+            <button type="button" class="prism3d-face-btn" data-prism-face="3">04 Cosmétique</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-champagne" id="prism3dOpenBtn">Regarder cette création ▶</button>
+            <a href="realisations.html" class="btn btn-outline">Tout le portfolio (18)</a>
           </div>
         </div>
       </div>
@@ -176,7 +201,7 @@
             <span class="kicker">Galerie 3D Interactive</span>
             <h2 class="h-section">Entre dans <em>l'univers</em> Mireille Digital Lab</h2>
           </div>
-          <a href="realisations.html" class="btn btn-outline">Voir les 15 réalisations</a>
+          <a href="realisations.html" class="btn btn-outline">Voir les 18 réalisations</a>
         </div>
 
         <div class="stage3d-wrap reveal" id="stage3dCarousel">
@@ -186,6 +211,14 @@
               <div class="stage3d-card-overlay">
                 <span class="stage3d-card-tag">Motion Design Tech</span>
                 <span class="stage3d-card-title">ORIZON Premium</span>
+              </div>
+            </article>
+
+            <article class="stage3d-card" data-video="assets/video/reel_caudalie.mp4" data-title="Sérum Vinoperfect Luxe" data-desc="Publicité cosmétique skincare 10 secondes aux textures naturelles et plans flacon lumineux." data-wa="Bonjour Mireille, j'ai vu la pub Sérum Vinoperfect et je veux ce rendu luxe pour mes produits.">
+              <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_caudalie.jpg" src="assets/video/reel_caudalie.mp4"></video>
+              <div class="stage3d-card-overlay">
+                <span class="stage3d-card-tag">Pub Cosmétique Luxe</span>
+                <span class="stage3d-card-title">Sérum Vinoperfect</span>
               </div>
             </article>
 
@@ -213,6 +246,14 @@
               </div>
             </article>
 
+            <article class="stage3d-card" data-video="assets/video/reel_soin_soir.mp4" data-title="Routine Soin du Soir UGC" data-desc="Publicité skincare chaleureuse à la bougie avec peau lumineuse et gestuelle naturelle." data-wa="Bonjour Mireille, j'aime beaucoup la pub Routine Soin du Soir et je veux ce style UGC.">
+              <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_soin_soir.jpg" src="assets/video/reel_soin_soir.mp4"></video>
+              <div class="stage3d-card-overlay">
+                <span class="stage3d-card-tag">Pub UGC Skincare</span>
+                <span class="stage3d-card-title">Routine Soin Soir</span>
+              </div>
+            </article>
+
             <article class="stage3d-card" data-video="assets/video/reel_glowpure.mp4" data-title="Sérum GlowPure 15s" data-desc="Publicité cosmétique skincare ultra réaliste avec texture produit, lumière douce et plans macro." data-wa="Bonjour Mireille, je veux une publicité cosmétique aussi réaliste que Sérum GlowPure.">
               <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_glowpure.jpg" src="assets/video/reel_glowpure.mp4"></video>
               <div class="stage3d-card-overlay">
@@ -221,11 +262,11 @@
               </div>
             </article>
 
-            <article class="stage3d-card" data-video="assets/video/reel_mome_motion.mp4" data-title="MOME Motion Design Atelier" data-desc="Habillage Motion Design 2D clair et dynamique conçu pour présenter les ateliers parents de MOME." data-wa="Bonjour Mireille, ton motion design pour MOME est très propre et je veux découvrir tes offres.">
-              <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_mome_motion.jpg" src="assets/video/reel_mome_motion.mp4"></video>
+            <article class="stage3d-card" data-video="assets/video/reel_mome_film2.mp4" data-title="MOME Campagne Storytelling" data-desc="Film narratif 100 % IA conçu pour les ateliers parents de MOME avec forte connexion émotionnelle." data-wa="Bonjour Mireille, ton film storytelling IA pour MOME m'a beaucoup marqué.">
+              <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_mome_film2.jpg" src="assets/video/reel_mome_film2.mp4"></video>
               <div class="stage3d-card-overlay">
-                <span class="stage3d-card-tag">Motion Design 2D</span>
-                <span class="stage3d-card-title">MOME Atelier</span>
+                <span class="stage3d-card-tag">Storytelling Marque</span>
+                <span class="stage3d-card-title">MOME Film IA</span>
               </div>
             </article>
 
@@ -244,20 +285,12 @@
                 <span class="stage3d-card-title">Série Cinéma IA</span>
               </div>
             </article>
-
-            <article class="stage3d-card" data-video="assets/video/reel_motion1.mp4" data-title="Motion Cartographie Animée" data-desc="Animation illustrée sur mesure en motion design avec rythme fluide et storytelling visuel." data-wa="Bonjour Mireille, je veux découvrir ton accompagnement Montage et Motion Design.">
-              <video muted loop playsinline preload="metadata" poster="assets/img/poster_reel_motion1.jpg" src="assets/video/reel_motion1.mp4"></video>
-              <div class="stage3d-card-overlay">
-                <span class="stage3d-card-tag">Motion Design</span>
-                <span class="stage3d-card-title">Cartographie 2D</span>
-              </div>
-            </article>
           </div>
 
           <div class="stage3d-bar">
             <div class="stage3d-nav">
               <button type="button" class="stage3d-arrow" id="stage3dPrev" aria-label="Vidéo précédente">←</button>
-              <span class="stage3d-counter" id="stage3dCounter">01 / 09</span>
+              <span class="stage3d-counter" id="stage3dCounter">01 / 10</span>
               <button type="button" class="stage3d-arrow" id="stage3dNext" aria-label="Vidéo suivante">→</button>
             </div>
             <div class="stage3d-meta">
@@ -270,7 +303,7 @@
       </div>
     </section>
 
-    <!-- 3B. 3D LUXURY BRANDS & COMPANIES COLLABORATIONS WALL -->
+    <!-- 3B. TRANSPARENT SMOKED-GLASS 5-BRAND COLLABORATIONS WALL -->
     <section class="section section-alt" id="collaborations">
       <div class="wrap">
         <div class="section-head reveal">
@@ -284,10 +317,9 @@
         </div>
 
         <div class="brands-grid">
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <article class="brand-card">
             <div>
-              <div class="brand-logo-box orizon-fit">
+              <div class="brand-logo-box">
                 <img src="assets/img/logo_orizon.png" alt="Logo ORIZON Premium" />
               </div>
               <div style="margin-top:16px;">
@@ -299,8 +331,7 @@
             <button type="button" class="brand-action" data-open-video="assets/video/reel_orizon.mp4" data-title="ORIZON Premium Motion Design" data-desc="Campagne Motion Design réalisée pour ORIZON Premium (HP EliteBook 745)." data-wa="Bonjour Mireille, j'ai vu ta réalisation Motion Design pour ORIZON et je veux en discuter.">Voir le Motion Design ▶</button>
           </article>
 
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <article class="brand-card">
             <div>
               <div class="brand-logo-box">
                 <img src="assets/img/logo_realdavid.png" alt="Logo Réal David Corporation" />
@@ -314,8 +345,7 @@
             <button type="button" class="brand-action" data-open-video="assets/video/reel_realdavid.mp4" data-title="Réal David Corporation Campagne BTP" data-desc="Vidéo corporate de présentation immobilière et BTP réalisée pour Réal David Corporation." data-wa="Bonjour Mireille, j'ai vu la campagne Réal David Corporation et je veux une vidéo pro pour mon entreprise.">Voir la campagne IA ▶</button>
           </article>
 
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <article class="brand-card">
             <div>
               <div class="brand-logo-box">
                 <img src="assets/img/logo_ceti.png" alt="Logo CETI Hair Beauty" />
@@ -329,8 +359,7 @@
             <button type="button" class="brand-action" data-open-video="assets/video/reel_ceti.mp4" data-title="CETI Hair Beauty Campagne Salon" data-desc="Vidéo promotionnelle UGC en salon réalisée pour CETI Hair Beauty." data-wa="Bonjour Mireille, j'ai vu la campagne CETI Hair Beauty et je veux ce style pour ma marque.">Voir la vidéo salon ▶</button>
           </article>
 
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <article class="brand-card">
             <div>
               <div class="brand-logo-box">
                 <img src="assets/img/logo_mome.png" alt="Logo MOME Maison d'Ouverture au Monde de l'Enfant" />
@@ -338,16 +367,15 @@
               <div style="margin-top:16px;">
                 <span class="brand-card-sector">Éducation et Famille</span>
                 <h3>MOME</h3>
-                <p>Films émotionnels en storytelling IA et habillage Motion Design pour leurs ateliers parents.</p>
+                <p>Série de films émotionnels en storytelling IA et habillage Motion Design pour leurs ateliers parents.</p>
               </div>
             </div>
             <button type="button" class="brand-action" data-open-video="assets/video/reel_mome_motion.mp4" data-title="MOME Motion Design Atelier" data-desc="Animation Motion Design 2D réalisée pour les ateliers parents de MOME." data-wa="Bonjour Mireille, j'ai vu ton travail Motion Design et storytelling pour MOME.">Voir le Motion Design ▶</button>
           </article>
 
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
+          <article class="brand-card">
             <div>
-              <div class="brand-logo-box pink-fit">
+              <div class="brand-logo-box">
                 <img src="assets/img/logo_eveil.png" alt="Logo Éveil Féminin by Massy" />
               </div>
               <div style="margin-top:16px;">
@@ -357,21 +385,6 @@
               </div>
             </div>
             <button type="button" class="brand-action" data-open-image="assets/img/brand_eveil_unboxing.jpg" data-title="Éveil Féminin by Massy Visuel Unboxing" data-desc="Création visuelle direction artistique et mise en scène packaging pour Éveil Féminin by Massy." data-wa="Bonjour Mireille, j'adore la direction visuelle créée pour Éveil Féminin by Massy.">Voir le visuel luxe ▶</button>
-          </article>
-
-          <article class="brand-card tilt-3d" data-tilt="6">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div>
-              <div class="brand-logo-box bsma-fit">
-                <img src="assets/img/logo_bsma.png" alt="Logo BSMA Salon de l'Entrepreneuriat Africain" />
-              </div>
-              <div style="margin-top:16px;">
-                <span class="brand-card-sector">Événementiel et Business</span>
-                <h3>BSMA</h3>
-                <p>Collaboration avec le Salon de l'Entrepreneuriat Africain pour la mise en valeur créative et digitale.</p>
-              </div>
-            </div>
-            <span class="brand-tag-static">Collaboration Officielle</span>
           </article>
         </div>
       </div>
@@ -510,7 +523,7 @@
       </div>
     </section>
 
-    <!-- 5B. ANIMATED 3-STEP PROCESS TIMELINE -->
+    <!-- 5B. EDITORIAL ARCHITECTURAL PROCESS (ANTI-TEMPLATE) -->
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head reveal">
@@ -523,26 +536,21 @@
           </p>
         </div>
 
-        <div class="process-wrap reveal">
-          <div class="process-line" aria-hidden="true"><div class="process-line-fill"></div></div>
-          <div class="process-grid">
-            <article class="step-card">
-              <span class="step-num">01</span>
-              <h3>Échange rapide sur WhatsApp</h3>
-              <p>Tu m'écris ton objectif en 2 phrases (te former ou déléguer pour ta marque). Je te réponds personnellement sans aucun engagement.</p>
-            </article>
-
-            <article class="step-card">
-              <span class="step-num">02</span>
-              <h3>Plan adapté à ton niveau</h3>
-              <p>On choisit ensemble la spécialité ou la prestation idéale, adaptée à ton rythme, tes produits et tes objectifs de visibilité.</p>
-            </article>
-
-            <article class="step-card">
-              <span class="step-num">03</span>
-              <h3>Premiers résultats concrets</h3>
-              <p>Suivi pratique jusqu'à tes premières vidéos niveau studio, ou livraison clé en main prête à publier sur TikTok et Reels.</p>
-            </article>
+        <div class="editorial-steps reveal">
+          <div class="editorial-step-row">
+            <span class="ed-num">01</span>
+            <h3>Échange rapide sur WhatsApp</h3>
+            <p>Tu m'écris ton objectif en 2 phrases (te former ou déléguer pour ta marque). Je te réponds personnellement sans aucun engagement.</p>
+          </div>
+          <div class="editorial-step-row">
+            <span class="ed-num">02</span>
+            <h3>Plan adapté à ton niveau</h3>
+            <p>On choisit ensemble la spécialité ou la prestation idéale, ajustée à ton rythme, tes produits et tes objectifs de visibilité.</p>
+          </div>
+          <div class="editorial-step-row">
+            <span class="ed-num">03</span>
+            <h3>Premiers résultats concrets</h3>
+            <p>Suivi pratique jusqu'à tes premières vidéos niveau studio, ou livraison clé en main prête à publier sur TikTok et Reels.</p>
           </div>
         </div>
       </div>
@@ -551,7 +559,7 @@
     <!-- 6. M STUDIO BAND WITH OFFICIAL LOGO -->
     <section class="section">
       <div class="wrap">
-        <div class="mstudio-band spotlight-card reveal">
+        <div class="mstudio-band reveal">
           <div>
             <img class="mstudio-logo-img" src="assets/img/logo_mstudio.png" alt="Logo officiel M Studio" />
             <h2 class="h-section">Un projet piloté par <em>Mireille Digital Lab</em></h2>
@@ -567,10 +575,9 @@
           <div>
             <span class="kicker" style="margin-bottom:10px;">Affiche Officielle et Fiche Personnage Verrouillée</span>
             <div class="mstudio-visuals-duo">
-              <div class="poster-3d-frame tilt-3d" data-tilt="9" data-open-image="assets/img/poster_nee_dans_lombre.jpg" data-title="M Studio : Née dans l'ombre" data-desc="Affiche officielle cinéma produite dans le cadre du projet média M Studio (+90 000 abonnés et +5 millions de vues faceless)." data-wa="Bonjour Mireille, j'ai vu l'affiche Née dans l'ombre de M Studio et je veux apprendre la méthode Films IA.">
-                <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="poster-3d-frame" data-open-image="assets/img/poster_nee_dans_lombre.jpg" data-title="M Studio : Née dans l'ombre" data-desc="Affiche officielle cinéma produite dans le cadre du projet média M Studio (+90 000 abonnés et +5 millions de vues faceless)." data-wa="Bonjour Mireille, j'ai vu l'affiche Née dans l'ombre de M Studio et je veux apprendre la méthode Films IA.">
                 <img src="assets/img/poster_nee_dans_lombre.jpg" alt="Affiche officielle M Studio Née dans l'ombre" />
-                <span class="poster-3d-badge depth-z">Affiche Officielle</span>
+                <span class="poster-3d-badge">Affiche Officielle</span>
               </div>
               <div>
                 <div class="fiche-box">
@@ -586,7 +593,7 @@
       </div>
     </section>
 
-    <!-- 7. VERIFIED TESTIMONIALS -->
+    <!-- 7. ASYMMETRIC MAGAZINE TESTIMONIALS (ANTI-TEMPLATE) -->
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head reveal">
@@ -596,19 +603,21 @@
           </div>
         </div>
 
-        <div class="quote-grid reveal">
-          <article class="quote-card spotlight-card">
+        <div class="editorial-quotes reveal">
+          <article class="quote-featured">
             <p>« Les explications sont claires, bien détaillées, et Mireille est toujours à l’écoute, calme et très patiente. »</p>
-            <span class="quote-author">Mariam D. / Accompagnement MDL</span>
+            <span class="quote-author" style="margin-top:28px;">Mariam D. / Accompagnement MDL</span>
           </article>
-          <article class="quote-card spotlight-card">
-            <p>« Grâce à toi, j’ai acquis des compétences inestimables. Investir dans une formation, c’est investir en soi-même. »</p>
-            <span class="quote-author">Sé Khris / RDC</span>
-          </article>
-          <article class="quote-card spotlight-card">
-            <p>« Formation fluide et pratique. On passe directement à l’action sans se perdre dans la technique. »</p>
-            <span class="quote-author">Geneviève B. / Accompagnement MDL</span>
-          </article>
+          <div class="quote-stack">
+            <article class="quote-mini">
+              <p>« Grâce à toi, j’ai acquis des compétences inestimables. Investir dans une formation, c’est investir en soi-même. »</p>
+              <span class="quote-author">Sé Khris / RDC</span>
+            </article>
+            <article class="quote-mini">
+              <p>« Formation fluide et pratique. On passe directement à l’action sans se perdre dans la technique. »</p>
+              <span class="quote-author">Geneviève B. / Accompagnement MDL</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>

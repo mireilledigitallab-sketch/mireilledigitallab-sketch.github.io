@@ -10,19 +10,19 @@
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #07050b;
-  --bg-2: #0e0a15;
-  --surface: #140f1e;
-  --surface-hi: #1b1428;
-  --line: rgba(255, 255, 255, 0.11);
-  --line-lav: rgba(216, 180, 254, 0.34);
+  --bg: #08080a;
+  --bg-2: #0e0e11;
+  --surface: #131317;
+  --surface-hi: #1a1a20;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-lav: rgba(255, 255, 255, 0.17);
   --white: #ffffff;
-  --muted: #b8afc7;
-  --muted-dim: #847a96;
+  --muted: #a9a7b3;
+  --muted-dim: #73717d;
   --lav: #d8b4fe;
   --lav-bright: #e9d5ff;
-  --violet: #9333ea;
-  --violet-deep: #7e22ce;
+  --violet: #8b35db;
+  --violet-deep: #7325bd;
   --champagne: #f8ecbc;
   --wa: #25d366;
 
@@ -372,13 +372,13 @@ h1 strong, .h-section strong {
 /* ---------- DYNAMIC HERO STAGE ---------- */
 .hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 90vh;
   display: flex;
   align-items: center;
-  padding: 128px 0 72px;
+  padding: 124px 0 68px;
   overflow: hidden;
-  background: radial-gradient(ellipse 65% 55% at 82% 28%, rgba(147, 51, 234, 0.22), transparent 68%),
-              radial-gradient(ellipse 50% 45% at 12% 85%, rgba(248, 236, 188, 0.08), transparent 65%);
+  background: radial-gradient(ellipse 55% 48% at 78% 24%, rgba(248, 236, 188, 0.055), transparent 68%),
+              var(--bg);
 }
 
 .hero-grid {
@@ -1017,7 +1017,7 @@ h1 strong, .h-section strong {
   align-items: center;
   padding: 48px;
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, #161024, #0a0710);
+  background: linear-gradient(135deg, #15151a, #0a0710);
   border: 1px solid var(--line-lav);
 }
 
@@ -1303,7 +1303,7 @@ h1 strong, .h-section strong {
   align-items: center;
   padding: 44px;
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, #1b112c, #0d0915);
+  background: linear-gradient(135deg, #16161b, #0d0d10);
   border: 1px solid var(--line-lav);
 }
 
@@ -1525,7 +1525,7 @@ h1 strong, .h-section strong {
   align-items: center;
   padding: 36px;
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, #161024, #0c0913);
+  background: linear-gradient(135deg, #15151a, #0c0c0f);
   border: 1px solid var(--line-lav);
 }
 
@@ -1756,7 +1756,7 @@ footer {
   opacity: 1;
   z-index: 6;
   border-color: var(--lav);
-  box-shadow: 0 28px 80px rgba(147, 51, 234, 0.36), 0 0 0 1px rgba(248, 236, 188, 0.2);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(248, 236, 188, 0.2);
 }
 
 .stage3d-card[data-pos="-1"] {
@@ -1878,20 +1878,116 @@ footer {
   color: var(--muted);
 }
 
-/* ---------- V7 3D TRUSTED BRANDS & COLLABORATIONS WALL ---------- */
-.brands-grid {
+/* ---------- V8 FOREGROUND INTERACTIVE 3D STUDIO MONOLITH (MOBILE + DESKTOP) ---------- */
+.prism3d-section {
+  background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(248, 236, 188, 0.055), transparent 70%),
+              var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.prism3d-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.prism3d-stage {
+  position: relative;
+  height: 470px;
+  border-radius: var(--r-md);
+  background: radial-gradient(circle at 50% 45%, #191920 0%, #0b0b0e 72%);
+  border: 1px solid var(--line-lav);
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+#prism3dCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#prism3dCanvas:active {
+  cursor: grabbing;
+}
+
+.prism3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  background: rgba(8, 8, 10, 0.84);
+  border: 1px solid rgba(248, 236, 188, 0.28);
+  color: var(--champagne);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.prism3d-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prism3d-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.prism3d-face-btn {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  transition: all 0.22s ease;
+}
+
+.prism3d-face-btn:hover {
+  border-color: var(--line-lav);
+  color: var(--white);
+}
+
+.prism3d-face-btn.active {
+  background: var(--surface-hi);
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+/* ---------- V8 TRANSPARENT CUTOUT 5-BRAND SHOWCASE WALL (ZERO WHITE BOXES) ---------- */
+.brands-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .brand-card {
   position: relative;
+  flex: 0 1 calc(33.333% - 14px);
+  min-width: 280px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px;
+  padding: 24px;
   border-radius: var(--r-md);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1901,42 +1997,27 @@ footer {
 
 .brand-card:hover {
   border-color: var(--line-lav);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
 }
 
 .brand-logo-box {
-  height: 124px;
+  height: 116px;
   border-radius: var(--r-sm);
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 18px;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.brand-logo-box.orizon-fit {
-  background: #1d15b8;
-  padding: 10px 18px;
-}
-
-.brand-logo-box.bsma-fit {
-  background: #0051c3;
-  padding: 10px 18px;
-}
-
-.brand-logo-box.pink-fit {
-  background: #f8cfd7;
-  padding: 6px 14px;
+  padding: 16px 22px;
+  background: linear-gradient(145deg, #18181d, #0f0f13);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .brand-logo-box img {
-  max-height: 100%;
-  max-width: 100%;
+  max-height: 82px;
+  max-width: 92%;
   width: auto;
   height: auto;
   object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
 }
 
 .brand-card-sector {
@@ -1969,21 +2050,113 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: var(--r-sm);
   border: 1px solid var(--line-lav);
-  background: rgba(147, 51, 234, 0.14);
+  background: transparent;
   color: var(--champagne);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .brand-action:hover {
-  background: var(--violet);
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: #0b0b0e;
+}
+
+/* ---------- V8 EDITORIAL ARCHITECTURAL PROCESS (ANTI-TEMPLATE) ---------- */
+.editorial-steps {
+  margin-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.editorial-step-row {
+  display: grid;
+  grid-template-columns: 96px 0.9fr 1.2fr;
+  gap: 28px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s ease, padding-left 0.3s ease;
+}
+
+.editorial-step-row:hover {
+  border-bottom-color: rgba(248, 236, 188, 0.45);
+  padding-left: 10px;
+}
+
+.ed-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--champagne);
+}
+
+.editorial-step-row h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
   color: var(--white);
+  line-height: 1.15;
+}
+
+.editorial-step-row p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ---------- V8 ASYMMETRIC MAGAZINE TESTIMONIALS (ANTI-TEMPLATE) ---------- */
+.editorial-quotes {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.quote-featured {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px 34px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--champagne);
+}
+
+.quote-featured p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 2.5vw, 33px);
+  line-height: 1.32;
+  color: var(--white);
+}
+
+.quote-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.quote-mini {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-mini p {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--white);
+  margin-bottom: 12px;
 }
 
 .brand-tag-static {
@@ -2098,12 +2271,23 @@ footer {
   .offer-block.rev,
   .contact-grid,
   .cta-panel,
-  .editorial-banner {
+  .editorial-banner,
+  .prism3d-grid,
+  .editorial-quotes {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .kpi-grid,
-  .brands-grid {
+  .editorial-step-row {
+    grid-template-columns: 64px 1fr;
+    gap: 12px 20px;
+  }
+  .editorial-step-row p {
+    grid-column: 2;
+  }
+  .brand-card {
+    flex: 0 1 calc(50% - 10px);
+  }
+  .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .process-line {
@@ -2147,6 +2331,9 @@ footer {
     min-height: 390px;
     aspect-ratio: 3 / 4;
   }
+  .prism3d-stage {
+    height: 390px;
+  }
   .kpi-band {
     padding: 48px 0;
   }
@@ -2160,9 +2347,23 @@ footer {
   .kpi-num {
     font-size: 32px;
   }
-  .brands-grid {
+  .brand-card {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .editorial-step-row {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 8px;
+    padding: 24px 0;
+  }
+  .editorial-step-row p {
+    grid-column: 1;
+  }
+  .ed-num {
+    font-size: 36px;
+  }
+  .quote-featured {
+    padding: 26px 22px;
   }
   .mstudio-visuals-duo {
     grid-template-columns: 1fr;

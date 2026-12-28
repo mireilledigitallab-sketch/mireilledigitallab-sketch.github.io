@@ -596,30 +596,40 @@ function initStage3DCarousel() {
 }
 
 /* ---------- 10. IMAGE LIGHTBOX MODAL ---------- */
-function initImageModal() {
-  const modal = document.getElementById("imageModal");
-  if (!modal) return;
-  const imgEl = modal.querySelector("img");
-  const titleEl = modal.querySelector("[data-img-modal='title']");
-  const descEl = modal.querySelector("[data-img-modal='desc']");
-  const ctaEl = modal.querySelector("[data-img-modal='cta']");
+let imgModalEl, imgModalImg, imgModalTitle, imgModalDesc, imgModalCta;
 
-  const close = () => modal.classList.remove("open");
-  modal.querySelector(".modal-close").addEventListener("click", close);
-  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+function openImageModal(src, title, desc, wa) {
+  if (!imgModalEl) return;
+  imgModalImg.src = src;
+  imgModalImg.alt = title || "Visuel Mireille Digital Lab";
+  imgModalTitle.textContent = title || "";
+  imgModalDesc.textContent = desc || "";
+  imgModalCta.href = buildWaUrl(wa || "Bonjour Mireille, j'ai vu ce visuel sur ton site et je veux en savoir plus.");
+  imgModalEl.classList.add("open");
+}
+
+function initImageModal() {
+  imgModalEl = document.getElementById("imageModal");
+  if (!imgModalEl) return;
+  imgModalImg = imgModalEl.querySelector("img");
+  imgModalTitle = imgModalEl.querySelector("[data-img-modal='title']");
+  imgModalDesc = imgModalEl.querySelector("[data-img-modal='desc']");
+  imgModalCta = imgModalEl.querySelector("[data-img-modal='cta']");
+
+  const close = () => imgModalEl.classList.remove("open");
+  imgModalEl.querySelector(".modal-close").addEventListener("click", close);
+  imgModalEl.addEventListener("click", (e) => { if (e.target === imgModalEl) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
   document.querySelectorAll("[data-open-image]").forEach((el) => {
     el.addEventListener("click", () => {
-      imgEl.src = el.dataset.openImage;
-      imgEl.alt = el.dataset.title || "Visuel Mireille Digital Lab";
-      titleEl.textContent = el.dataset.title || "";
-      descEl.textContent = el.dataset.desc || "";
-      ctaEl.href = buildWaUrl(el.dataset.wa || "Bonjour Mireille, j'ai vu ce visuel sur ton site et je veux en savoir plus.");
-      modal.classList.add("open");
+      openImageModal(el.dataset.openImage, el.dataset.title, el.dataset.desc, el.dataset.wa);
     });
   });
 }
+
+window.mdlOpenVideo = openVideoModal;
+window.mdlOpenImage = openImageModal;
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
