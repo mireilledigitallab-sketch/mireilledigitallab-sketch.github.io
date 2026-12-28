@@ -431,7 +431,8 @@ function initModalAndMedia() {
         const f = btn.dataset.filter;
         filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
         items.forEach((it) => {
-          it.style.display = (f === "all" || it.dataset.category === f) ? "" : "none";
+          const cats = (it.dataset.category || "").split(/\s+/);
+          it.style.display = (f === "all" || cats.includes(f)) ? "" : "none";
         });
       });
     });
@@ -492,6 +493,134 @@ function initWaBuilder() {
   update();
 }
 
+/* ---------- 8. V7 3D PERSPECTIVE TILT ENGINE ---------- */
+function initTilt3D() {
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  document.querySelectorAll(".tilt-3d").forEach((card) => {
+    const maxTilt = parseFloat(card.dataset.tilt || "8");
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * maxTilt * 2;
+      const ry = (px - 0.5) * maxTilt * 2;
+      card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(6px)`;
+      card.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+    });
+  });
+}
+
+/* ---------- 9. V7 INTERACTIVE 3D COVERFLOW SHOWREEL CAROUSEL ---------- */
+function initStage3DCarousel() {
+  const wrap = document.getElementById("stage3dCarousel");
+  if (!wrap) return;
+
+  const cards = Array.from(wrap.querySelectorAll(".stage3d-card"));
+  const prevBtn = document.getElementById("stage3dPrev");
+  const nextBtn = document.getElementById("stage3dNext");
+  const counterEl = document.getElementById("stage3dCounter");
+  const titleEl = document.getElementById("stage3dTitle");
+  const descEl = document.getElementById("stage3dDesc");
+  const openBtn = document.getElementById("stage3dOpenBtn");
+  const viewport = wrap.querySelector(".stage3d-viewport");
+
+  if (!cards.length) return;
+  let active = 0;
+  const total = cards.length;
+
+  function render() {
+    cards.forEach((card, i) => {
+      let diff = i - active;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+
+      let pos = "far";
+      if (diff === 0) pos = "0";
+      else if (diff === -1) pos = "-1";
+      else if (diff === 1) pos = "1";
+      else if (diff === -2) pos = "-2";
+      else if (diff === 2) pos = "2";
+      card.setAttribute("data-pos", pos);
+
+      const vid = card.querySelector("video");
+      if (vid) {
+        if (diff === 0) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      }
+    });
+
+    const cur = cards[active];
+    if (counterEl) counterEl.textContent = `${String(active + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    if (titleEl) titleEl.textContent = cur.dataset.title || "";
+    if (descEl) descEl.textContent = cur.dataset.desc || "";
+    if (openBtn) {
+      openBtn.onclick = () => openVideoModal(cur.dataset.video, cur.dataset.title, cur.dataset.desc, cur.dataset.wa);
+    }
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener("click", () => {
+      if (i === active) {
+        openVideoModal(card.dataset.video, card.dataset.title, card.dataset.desc, card.dataset.wa);
+      } else {
+        active = i;
+        render();
+      }
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => { active = (active - 1 + total) % total; render(); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { active = (active + 1) % total; render(); });
+
+  // Swipe support on mobile & trackpad
+  if (viewport) {
+    let startX = 0;
+    viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    viewport.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 45) {
+        active = dx < 0 ? (active + 1) % total : (active - 1 + total) % total;
+        render();
+      }
+    });
+  }
+
+  render();
+}
+
+/* ---------- 10. IMAGE LIGHTBOX MODAL ---------- */
+function initImageModal() {
+  const modal = document.getElementById("imageModal");
+  if (!modal) return;
+  const imgEl = modal.querySelector("img");
+  const titleEl = modal.querySelector("[data-img-modal='title']");
+  const descEl = modal.querySelector("[data-img-modal='desc']");
+  const ctaEl = modal.querySelector("[data-img-modal='cta']");
+
+  const close = () => modal.classList.remove("open");
+  modal.querySelector(".modal-close").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+  document.querySelectorAll("[data-open-image]").forEach((el) => {
+    el.addEventListener("click", () => {
+      imgEl.src = el.dataset.openImage;
+      imgEl.alt = el.dataset.title || "Visuel Mireille Digital Lab";
+      titleEl.textContent = el.dataset.title || "";
+      descEl.textContent = el.dataset.desc || "";
+      ctaEl.href = buildWaUrl(el.dataset.wa || "Bonjour Mireille, j'ai vu ce visuel sur ton site et je veux en savoir plus.");
+      modal.classList.add("open");
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initHeroDeck();
@@ -500,4 +629,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStudioStage();
   initModalAndMedia();
   initWaBuilder();
+  initTilt3D();
+  initStage3DCarousel();
+  initImageModal();
 });
